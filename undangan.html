@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Undangan Pernikahan</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #2c2c2c;
+      color: #e9e9e9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #191919;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 40px;
+    }
+    header p {
+      font-size: 18px;
+      margin: 10px 0 0;
+    }
+    section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .date {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .location {
+      font-size: 18px;
+      margin-bottom: 40px;
+    }
+    .countdown {
+      font-size: 24px;
+      font-weight: bold;
+      color: #808080;
+    }
+    footer {
+      background: #808080;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1> Dinda & Diwan </h1>
+  <p>Undangan Pernikahan</p>
+</header>
+
+<section>
+  <p class="date"> Jumat, 28 Agustus 2026</p>
+  <p class="location">Gang Mangga wuhuuuu, Binjai</p>
+
+  <div>
+    <p>Hitung Mundur Menuju Hari Bahagia:</p>
+    <p class="countdown" id="countdown"></p>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Dinda & Diwan. Terima kasih atas doa dan restunya.
+</footer>
+
+<script>
+  // Countdown Timer
+  const targetDate = new Date("2026-08-28T08:00:00").getTime();
+  const countdown = document.getElementById("countdown");
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance < 0) {
+      countdown.innerHTML = "Hari ini!";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    countdown.innerHTML = `${days}h ${hours}j ${minutes}m ${seconds}d`;
+  }, 1000);
+</script>
+
+</body>
+</html>
